@@ -107,6 +107,12 @@ test_remote_generate_certificate() {
         timeout --preserve-status "${INCUS_CLI_TIMEOUT:-120}" script -qefc \
             "incus list test:" /dev/null
 
+    # Get the password from a helper.
+    sed -i 's/key_helper: .*/key_helper: echo test-password/' "${INCUS_CONF}/config.yml"
+    incus list test: < /dev/null
+    sed -i 's/key_helper: .*/key_helper: echo wrong-password/' "${INCUS_CONF}/config.yml"
+    ! incus list test: < /dev/null || false
+
     incus config trust remove "$(cert_fingerprint "${INCUS_CONF}/client.crt")"
     incus_remote remote remove test
     rm -rf "${INCUS_CONF}"
