@@ -6,9 +6,11 @@ import (
 	"fmt"
 	"math/rand"
 	"os"
+	"os/exec"
 	"os/user"
 	"path/filepath"
 	"slices"
+	"strings"
 
 	"github.com/kballard/go-shellquote"
 	"github.com/spf13/cobra"
@@ -580,7 +582,9 @@ func (c *cmdGlobal) preRun(cmd *cobra.Command, _ []string) error {
 	}
 
 	// Setup password helper
-	if termios.IsTerminal(getStdinFd()) {
+	if c.conf.Defaults.KeyHelper != "" {
+		c.conf.PromptPassword = c.keyHelperPassword
+	} else if termios.IsTerminal(getStdinFd()) {
 		c.conf.PromptPassword = func(filename string) (string, error) {
 			return c.asker.AskPasswordOnce(fmt.Sprintf(i18n.G("Password for %s: "), filename))
 		}
@@ -723,6 +727,28 @@ func (c *cmdGlobal) defaultConsoleType() string {
 	}
 
 	return c.conf.Defaults.ConsoleType
+}
+
+// keyHelperPassword gets the client key password from the configured helper.
+func (c *cmdGlobal) keyHelperPassword(filename string) (string, error) {
+	cmdSlice, err := shellquote.Split(c.conf.Defaults.KeyHelper)
+	if err != nil {
+		return "", err
+	}
+
+	if len(cmdSlice) == 0 {
+		return "", errors.New(i18n.G("Invalid key helper"))
+	}
+
+	cmd := exec.Command(cmdSlice[0], cmdSlice[1:]...)
+	cmd.Stderr = os.Stderr
+
+	out, err := cmd.Output()
+	if err != nil {
+		return "", fmt.Errorf(i18n.G("Failed to get the password for %s: %w"), filename, err)
+	}
+
+	return strings.TrimRight(string(out), "\r\n"), nil
 }
 
 // Return the default console type if the user configured it, otherwise just return "".
