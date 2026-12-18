@@ -29,6 +29,7 @@ defaults:
   console_spice_command: ""
   no_color: false
   webui_path: ""
+  key_helper: ""
 ```
 
 ## `remotes`
@@ -89,3 +90,6 @@ Disables CLI colors.
 
 ### `webui_path`
 Path to a local copy of the web UI for [`incus webui`](incus_webui.md) to serve instead of the one offered by the server. It is overridden by the `--path` flag and the `INCUS_UI` environment variable.
+
+### `key_helper`
+Defines a helper command that prints the password of an encrypted client key, see {ref}`authentication-encrypted-keys`.
