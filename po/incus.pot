@@ -7,7 +7,7 @@
 msgid   ""
 msgstr  "Project-Id-Version: incus\n"
         "Report-Msgid-Bugs-To: lxc-devel@lists.linuxcontainers.org\n"
-        "POT-Creation-Date: 2026-12-18 08:29-0500\n"
+        "POT-Creation-Date: 2026-12-18 13:40-0500\n"
         "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
         "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
         "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1457,11 +1457,11 @@ msgstr  ""
 msgid   "Columns"
 msgstr  ""
 
-#: cmd/incus/main.go:161
+#: cmd/incus/main.go:163
 msgid   "Command line client for Incus"
 msgstr  ""
 
-#: cmd/incus/main.go:162
+#: cmd/incus/main.go:164
 msgid   "Command line client for Incus\n"
         "\n"
         "All of Incus's features can be driven through the various commands below.\n"
@@ -2266,7 +2266,7 @@ msgstr  ""
 msgid   "Don't require user confirmation for using --force"
 msgstr  ""
 
-#: cmd/incus/main.go:185
+#: cmd/incus/main.go:187
 msgid   "Don't show progress information"
 msgstr  ""
 
@@ -2531,7 +2531,7 @@ msgstr  ""
 msgid   "Error updating template file: %s"
 msgstr  ""
 
-#: cmd/incus/main.go:453
+#: cmd/incus/main.go:455
 #, c-format
 msgid   "Error while executing alias expansion: %s\n"
 msgstr  ""
@@ -3041,6 +3041,11 @@ msgstr  ""
 msgid   "Failed to get instance UEFI variables: %w"
 msgstr  ""
 
+#: cmd/incus/main.go:748
+#, c-format
+msgid   "Failed to get the password for %s: %w"
+msgstr  ""
+
 #: cmd/incus/cluster.go:1825 cmd/incus/cluster.go:1830
 #, c-format
 msgid   "Failed to join cluster: %w"
@@ -3056,7 +3061,7 @@ msgstr  ""
 msgid   "Failed to listen for connection: %w"
 msgstr  ""
 
-#: cmd/incus/main.go:147 cmd/incus/main_aliases.go:225
+#: cmd/incus/main.go:149 cmd/incus/main_aliases.go:225
 #, c-format
 msgid   "Failed to load configuration: %s"
 msgstr  ""
@@ -3334,7 +3339,7 @@ msgstr  ""
 msgid   "Force the removal of running instances"
 msgstr  ""
 
-#: cmd/incus/main.go:181
+#: cmd/incus/main.go:183
 msgid   "Force using the local unix socket"
 msgstr  ""
 
@@ -3845,7 +3850,7 @@ msgstr  ""
 msgid   "If an instance is running, stop it and then rebuild it"
 msgstr  ""
 
-#: cmd/incus/main.go:187
+#: cmd/incus/main.go:189
 msgid   "If the command is valid, explain its parsed arguments instead of running it"
 msgstr  ""
 
@@ -3857,7 +3862,7 @@ msgstr  ""
 msgid   "If the snapshot name already exists, delete and create a new one"
 msgstr  ""
 
-#: cmd/incus/main.go:619
+#: cmd/incus/main.go:623
 msgid   "If this is your first time running Incus on this machine, you should also run: incus admin init"
 msgstr  ""
 
@@ -4175,6 +4180,10 @@ msgstr  ""
 #: cmd/incus/cluster.go:1562
 #, c-format
 msgid   "Invalid join token: %w"
+msgstr  ""
+
+#: cmd/incus/main.go:740
+msgid   "Invalid key helper"
 msgstr  ""
 
 #: cmd/incus/list.go:509
@@ -5731,7 +5740,7 @@ msgstr  ""
 msgid   "Optimized Storage"
 msgstr  ""
 
-#: cmd/incus/main.go:182
+#: cmd/incus/main.go:184
 msgid   "Override the source project"
 msgstr  ""
 
@@ -5821,7 +5830,7 @@ msgstr  ""
 msgid   "Partitions:"
 msgstr  ""
 
-#: cmd/incus/main.go:585 cmd/incus/remote.go:233 cmd/incus/remote.go:923 cmd/incus/remote.go:1114
+#: cmd/incus/main.go:589 cmd/incus/remote.go:233 cmd/incus/remote.go:923 cmd/incus/remote.go:1114
 #, c-format
 msgid   "Password for %s: "
 msgstr  ""
@@ -5955,7 +5964,7 @@ msgstr  ""
 msgid   "Pretty rendering (short for --format=pretty)"
 msgstr  ""
 
-#: cmd/incus/main.go:180
+#: cmd/incus/main.go:182
 msgid   "Print help"
 msgstr  ""
 
@@ -5967,7 +5976,7 @@ msgstr  ""
 msgid   "Print the raw response"
 msgstr  ""
 
-#: cmd/incus/main.go:179
+#: cmd/incus/main.go:181
 msgid   "Print version number"
 msgstr  ""
 
@@ -7040,11 +7049,11 @@ msgstr  ""
 msgid   "Show a summary of used IP ranges per subnet"
 msgstr  ""
 
-#: cmd/incus/main.go:183
+#: cmd/incus/main.go:185
 msgid   "Show all debug messages"
 msgstr  ""
 
-#: cmd/incus/main.go:184
+#: cmd/incus/main.go:186
 msgid   "Show all information messages"
 msgstr  ""
 
@@ -7114,7 +7123,7 @@ msgstr  ""
 msgid   "Show instance snapshot configuration"
 msgstr  ""
 
-#: cmd/incus/main.go:389 cmd/incus/main.go:390
+#: cmd/incus/main.go:391 cmd/incus/main.go:392
 msgid   "Show less common commands"
 msgstr  ""
 
@@ -7932,7 +7941,7 @@ msgstr  ""
 msgid   "There is no config key to set on an instance snapshot."
 msgstr  ""
 
-#: cmd/incus/main.go:444
+#: cmd/incus/main.go:446
 msgid   "This client hasn't been configured to use a remote server yet.\n"
         "As your platform can't run native Linux instances, you must connect to a remote server.\n"
         "\n"
@@ -7987,7 +7996,7 @@ msgstr  ""
 msgid   "To detach from the console, press: <ctrl>+a q"
 msgstr  ""
 
-#: cmd/incus/main.go:627
+#: cmd/incus/main.go:631
 #, c-format
 msgid   "To start your first container, try: incus launch images:%s\n"
         "Or for a virtual machine: incus launch images:%s --vm"
@@ -8485,7 +8494,7 @@ msgstr  ""
 msgid   "Usage: %s"
 msgstr  ""
 
-#: cmd/incus/main.go:61
+#: cmd/incus/main.go:63
 msgid   "Use \"{{.CommandPath}} [<command>] --help\" for more information about a command."
 msgstr  ""
 
@@ -8497,7 +8506,7 @@ msgstr  ""
 msgid   "Use storage driver optimized format (can only be restored on a similar pool, ignored for ISO storage volumes)"
 msgstr  ""
 
-#: cmd/incus/main.go:186
+#: cmd/incus/main.go:188
 msgid   "Use with help or --help to view sub-commands"
 msgstr  ""
 
