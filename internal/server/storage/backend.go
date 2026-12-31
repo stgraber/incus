@@ -1571,6 +1571,43 @@ func (b *backend) RefreshCustomVolume(projectName string, srcProjectName string,
 		return fmt.Errorf("Volume of content type %q cannot be refreshed from a volume of content type %q", dbVol.ContentType, srcConfig.Volume.ContentType)
 	}
 
+	// Check that the target volume isn't in use by running instances.
+	if dbVol != nil {
+		err = VolumeUsedByInstanceDevices(b.state, b.Name(), projectName, &dbVol.StorageVolume, true, func(dbInst db.InstanceArgs, project api.Project, usedByDevices []string) error {
+			running := false
+
+			c, err := ConnectIfInstanceIsRemote(b.state, dbInst.Project, dbInst.Name, nil)
+			if err != nil {
+				return err
+			}
+
+			if c != nil {
+				instState, _, err := c.GetInstanceState(dbInst.Name)
+				if err != nil {
+					return err
+				}
+
+				running = instState.StatusCode != api.Stopped
+			} else {
+				inst, err := instance.Load(b.state, dbInst, project)
+				if err != nil {
+					return err
+				}
+
+				running = inst.IsRunning()
+			}
+
+			if running {
+				return api.StatusErrorf(http.StatusConflict, "Cannot refresh custom volume used by running instances")
+			}
+
+			return nil
+		})
+		if err != nil {
+			return err
+		}
+	}
+
 	storagePoolSupported := slices.Contains(b.Driver().Info().VolumeTypes, drivers.VolumeTypeCustom)
 	if !storagePoolSupported {
 		return errors.New("Storage pool does not support custom volume type")
